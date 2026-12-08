@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio Loan Chappuis</title>
+<meta name="claude:search" content="Portfolio d'étudiant en BTS SIO option SISR, présenté comme une page produit au style Apple. On y lit le parcours (bac pro CIEL, stages, compétences, passion pour l'IA), sept réalisations professionnelles de travaux pratiques réseau et système avec les compétences mobilisées, un tableau de synthèse des compétences, le projet personnel Zeropti, une veille technologique sur l'IA et la cybersécurité avec des comptes X à suivre, et une conclusion avec les projets d'avenir après le BTS. Fond blanc et gris clair, grands titres, cartes arrondies, schéma de réseau dans une fenêtre façon macOS.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  page produit Apple : calme, aérée, sûre d'elle, phrases courtes
+   IDEA   une keynote / page produit où le produit présenté est l'étudiant, ses TP et son logiciel
+   PICTURE une fenêtre macOS contenant la topologie du réseau de TP ; chaque machine renvoie vers sa réalisation
+   COLOUR blanc et gris #f5f5f7, encre #1d1d1f, bleu Apple #0071e3 ; section Zeropti en noir avec la lumière bleue de la marque
+   TYPE   pile système Apple (SF Pro) avec Inter en repli, titres 800 serrés
+   LAYOUT titre centré puis fenêtre pleine largeur ; sections en bandes alternées ; grilles bento qui passent sur une colonne sous 600px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#000000);--alt:light-dark(#f5f5f7,#111113);--card:light-dark(#ffffff,#1c1c1e);--ink:light-dark(#1d1d1f,#f5f5f7);--mute:light-dark(#6e6e73,#a1a1a6);--line:light-dark(#d2d2d7,#38383a);--blue:light-dark(#0071e3,#2997ff);--b1:light-dark(#0071e3,#4da3ff);--b1t:light-dark(#e6f0fc,#0d2744);--b2:light-dark(#00875a,#3ad29f);--b2t:light-dark(#e3f5ee,#0b2e22);--b3:light-dark(#c4420a,#ff9a5c);--b3t:light-dark(#fcebe2,#3a1d0d)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",system-ui,sans-serif;letter-spacing:-.025em;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1100px;margin:0 auto}
+.band{padding-block:clamp(56px,8vw,112px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.alt{background:var(--alt)}
+.scroll{overflow-x:auto}
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 76%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+nav .wrap{display:flex;align-items:center;gap:24px;height:52px;padding-inline:max(5vw,16px)}
+nav b{font-size:17px;font-weight:600;white-space:nowrap}
+nav .links{display:flex;gap:22px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav .links a{color:var(--ink);opacity:.8;font-size:13px;white-space:nowrap;padding:14px 0}
+nav .links a:hover{opacity:1;text-decoration:none}
+.hero{text-align:center;padding-top:clamp(48px,7vw,96px);padding-bottom:clamp(40px,6vw,80px)}
+.hero .kick{font-size:clamp(19px,2.2vw,24px);font-weight:600;color:var(--mute)}
+.hero h1{font-size:clamp(48px,9vw,96px);font-weight:800;margin:8px 0 18px}
+.hero .lead{font-size:clamp(19px,2.2vw,24px);line-height:1.35;max-width:760px;margin:0 auto;color:var(--ink)}
+.hero .two,.hero .sub,.hero .tiles{text-align:left}
+.hero .two{margin-top:clamp(40px,6vw,72px)}
+.hero .time,.hero .tile{background:var(--alt)}
+.feed.jobs li{padding:16px 0}
+.feed.jobs h3{font-size:19px;margin-bottom:2px}
+.feed.jobs p{color:var(--mute)}
+.cap{font-size:15px;color:var(--mute);text-align:center;margin-top:14px}
+.ctas{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:center;align-items:center;margin-top:28px}
+.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:980px;background:var(--blue);color:#fff;font-size:17px;font-weight:500}
+.pill:hover{text-decoration:none;filter:brightness(1.08)}
+.more{font-size:17px;white-space:nowrap}
+.win{max-width:980px;margin:clamp(36px,5vw,64px) auto 0;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:0 1px 2px rgba(0,0,0,.06),0 18px 40px -24px rgba(0,0,0,.35);overflow:hidden;text-align:left}
+.bar{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;background:var(--alt);border-bottom:1px solid var(--line)}
+.bar i{width:12px;height:12px;border-radius:50%;flex:none}
+.bar span{flex:1;text-align:center;font-size:13px;color:var(--mute);margin-right:52px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topo{padding:clamp(20px,4vw,40px) clamp(14px,3vw,36px) clamp(22px,4vw,40px)}
+.tier{display:flex;justify-content:center}
+.tier.mid{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center}
+.tier.mid .node{grid-column:2}
+.tier.mid .dmz{grid-column:3;justify-self:start;position:relative;margin-left:34px}
+.tier.mid .dmz::before{content:"";position:absolute;right:100%;top:50%;width:34px;border-top:2px dashed var(--line)}
+.node{display:inline-flex;align-items:center;gap:12px;padding:10px 16px 10px 12px;border-radius:14px;background:var(--alt);border:1px solid var(--line);color:var(--ink);transition:border-color .2s,transform .2s}
+.node:hover{text-decoration:none;border-color:var(--blue);transform:translateY(-1px)}
+.node svg{width:28px;height:28px;flex:none;color:var(--blue)}
+.node b{display:block;font-size:15px;font-weight:600;line-height:1.2}
+.node small{display:block;font-size:13px;color:var(--mute);line-height:1.3}
+.wire{position:relative;width:2px;height:30px;margin:0 auto;background:var(--line)}
+.wire::after{content:"";position:absolute;left:-3px;top:0;width:8px;height:8px;border-radius:50%;background:var(--blue);animation:pkt 2.4s linear infinite}
+.wire:nth-of-type(4)::after{animation-delay:.8s}
+.wire:nth-of-type(6)::after{animation-delay:1.6s}
+@keyframes pkt{0%{top:-4px;opacity:0}15%{opacity:1}85%{opacity:1}100%{top:26px;opacity:0}}
+.vlans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;border-top:2px solid var(--line);padding-top:16px}
+.vlan{border-radius:14px;padding:12px;background:color-mix(in srgb,var(--alt) 60%,transparent);border:1px solid var(--line)}
+.vlan h4{margin:0 0 10px;font-size:13px;font-weight:600;color:var(--mute)}
+.vlan .node{display:flex;margin-top:8px;background:var(--card)}
+.vlan .node svg{width:22px;height:22px}
+h2{font-size:clamp(36px,5.5vw,56px);font-weight:800}
+.intro{font-size:clamp(19px,2vw,21px);color:var(--mute);max-width:720px;margin-top:16px;line-height:1.4}
+.intro strong{color:var(--ink);font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,4vw,56px);margin-top:40px;align-items:start}
+.prose p+p{margin-top:14px}
+.prose p{font-size:17px;max-width:62ch}
+.time{list-style:none;margin:0;padding:24px;border-radius:24px;background:var(--card)}
+.time li{position:relative;padding:0 0 22px 28px}
+.time li:last-child{padding-bottom:0}
+.time li::before{content:"";position:absolute;left:0;top:6px;width:12px;height:12px;border-radius:50%;background:var(--blue)}
+.time li:not(:last-child)::after{content:"";position:absolute;left:5px;top:22px;bottom:2px;width:2px;background:var(--line)}
+.time b{display:block;font-size:19px;letter-spacing:-.01em}
+.time span{display:block;font-size:15px;color:var(--mute)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.tile{border-radius:24px;padding:26px;background:var(--card)}
+.tile h3{font-size:24px;font-weight:700;margin-bottom:12px}
+.tile ul,.card ul{margin:0;padding-left:18px}
+.tile li,.card li{margin:5px 0;font-size:16px}
+.sub{font-size:24px;font-weight:700;letter-spacing:-.02em;margin-top:56px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:40px;align-items:start}
+#realisations .win{margin-top:40px}
+.card{border-radius:24px;padding:clamp(22px,3vw,30px);background:var(--card);display:flex;flex-direction:column;gap:12px;scroll-margin-top:70px}
+.card ol{margin:0;padding-left:22px}
+.card summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;color:var(--blue);font-size:15px;font-weight:500;list-style:none}
+.card summary::-webkit-details-marker{display:none}
+.card summary::after{content:"›";margin-left:6px;transition:transform .2s}
+.card details[open] summary::after{transform:rotate(90deg)}
+.det{display:flex;flex-direction:column;gap:10px;padding-top:6px;border-top:1px solid var(--line)}
+.det>p:first-child{margin-top:10px}
+.det h4{margin-top:8px}
+.codeh{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.copy{min-height:32px;padding:0 14px;border-radius:980px;border:1px solid var(--line);background:transparent;color:var(--blue);font-family:inherit;font-size:13px;font-weight:500;cursor:pointer}
+.copy:hover{border-color:var(--blue)}
+pre{margin:0;padding:16px 18px;border-radius:14px;background:light-dark(#1d1d1f,#0a0a0b);color:#f5f5f7;font:13px/1.6 ui-monospace,"SF Mono",Menlo,Consolas,monospace;overflow-x:auto;tab-size:2}
+pre code{white-space:pre}
+.warn{margin-top:6px;padding:14px 16px;border-radius:14px;background:var(--b3t)}
+.warn b{display:block;font-size:13px;color:var(--b3);margin-bottom:4px}
+.warn p{font-size:15px}
+.why{list-style:none;margin:0;padding:0}
+.card .why li{margin:6px 0;font-size:15px}
+.card:target{outline:3px solid var(--blue);outline-offset:2px}
+.card .env{font-size:13px;color:var(--mute);font-weight:500}
+.card h3{font-size:clamp(24px,2.6vw,28px);font-weight:700}
+.card p{font-size:16px}
+.card h4{margin:4px 0 0;font-size:13px;font-weight:600;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;gap:6px;align-items:baseline;padding:6px 12px;border-radius:980px;font-size:13px;line-height:1.3}
+.chip b{font-weight:700}
+.k1{background:var(--b1t);color:var(--ink)}.k1 b{color:var(--b1)}
+.k2{background:var(--b2t);color:var(--ink)}.k2 b{color:var(--b2)}
+.k3{background:var(--b3t);color:var(--ink)}.k3 b{color:var(--b3)}
+.matrix{margin-top:40px;border-radius:24px;background:var(--alt);padding:8px 8px 4px}
+.legend .tile{background:var(--alt)}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px}
+th,td{padding:12px 6px;border-bottom:1px solid var(--line);text-align:center}
+tr:last-child td{border-bottom:0}
+th{font-size:13px;font-weight:600;color:var(--mute);white-space:nowrap}
+td:first-child,th:first-child{text-align:left;padding-left:14px;font-weight:600;min-width:220px}
+td a{color:var(--ink)}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%}
+.d1{background:var(--b1)}.d2{background:var(--b2)}.d3{background:var(--b3)}
+.legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.legend .tile h3{font-size:19px;display:flex;gap:10px;align-items:center}
+.legend dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;font-size:15px}
+.legend dt{font-weight:700;white-space:nowrap}
+.legend dd{margin:0}
+.zero{background:#000;color:#f5f5f7;position:relative;overflow:hidden;--blue:#2997ff;--mute:#a1a1a6;--line:#38383a;--ink:#f5f5f7;--b1:#4da3ff;--b1t:#0d2744;--b2:#3ad29f;--b2t:#0b2e22;--b3:#ff9a5c;--b3t:#3a1d0d;color-scheme:dark}
+.zero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:70%;height:620px;background:linear-gradient(115deg,transparent 42%,rgba(31,111,255,.0) 44%,rgba(31,111,255,.55) 50%,rgba(116,213,238,.35) 52%,transparent 60%);filter:blur(28px);pointer-events:none}
+.zero .wrap{position:relative}
+.zero h2{font-size:clamp(48px,8vw,88px)}
+.zero .intro{color:#a1a1a6}
+.bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:44px}
+.bx{border-radius:24px;padding:28px;background:#1c1c1e;display:flex;flex-direction:column;gap:10px}
+.bx.wide{grid-column:span 2;background:linear-gradient(135deg,#0b4fe0,#1f6fff 55%,#2f8aeb);color:#fff}
+.bx h3{font-size:clamp(22px,2.4vw,28px);font-weight:700}
+.bx.wide h3{font-size:clamp(28px,3.4vw,40px)}
+.bx p{font-size:16px;color:#c7c7cc}
+.bx.wide p{color:#fff;font-size:17px;max-width:56ch}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.stack span{font-size:13px;padding:5px 11px;border-radius:980px;background:#2c2c2e;color:#f5f5f7;white-space:nowrap}
+.learn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.feed{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--line)}
+.feed li{display:grid;grid-template-columns:170px minmax(0,1fr);gap:6px 32px;padding:26px 0;border-bottom:1px solid var(--line)}
+.feed time{font-size:19px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;color:var(--blue)}
+.feed h3{font-size:clamp(21px,2.2vw,24px);font-weight:700;margin-bottom:8px}
+.feed p{font-size:16px;max-width:72ch}
+.src{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px;font-size:14px}
+.src a::after{content:" ›"}
+.risks .tile p{font-size:16px}
+.people{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:20px}
+.person{border-radius:24px;padding:22px;background:var(--card);display:flex;flex-direction:column;gap:4px}
+.av{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;margin-bottom:10px;background:linear-gradient(135deg,#0b4fe0,#2f8aeb);color:#fff;font-size:15px;font-weight:700}
+.person b{font-size:17px}
+.person a{font-size:15px;overflow-wrap:anywhere}
+.person p{font-size:15px;color:var(--mute);margin-top:6px}
+.cap.left{text-align:left}
+.keep{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;margin-top:20px;padding:26px 30px;border-radius:24px;background:var(--card)}
+.keep ul{margin:0;padding-left:18px}
+.keep li{margin:8px 0;font-size:16px}
+.end{text-align:center}
+.end .intro{margin-inline:auto;color:var(--ink)}
+.end .intro+.intro{color:var(--mute)}
+.goals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:44px;text-align:left}
+.goals.next{margin-top:20px}
+.goals.next .tile{background:linear-gradient(135deg,#0b4fe0,#1f6fff 55%,#2f8aeb);color:#fff}
+.goals.next .tile p{color:#fff}
+footer{border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding:22px max(5vw,16px)}
+@media(max-width:860px){.cards,.two,.learn,.card,.why,.keep{grid-template-columns:minmax(0,1fr)}.people{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles,.legend,.goals{grid-template-columns:minmax(0,1fr)}.bento{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.feed li,.people{grid-template-columns:minmax(0,1fr)}.keep{padding:22px}nav b{display:none}nav .links{margin-left:0;gap:18px}.vlans{grid-template-columns:minmax(0,1fr)}.tier.mid{grid-template-columns:minmax(0,1fr);justify-items:center;row-gap:10px}.tier.mid .node,.tier.mid .dmz{grid-column:1}.tier.mid .dmz{margin-left:0}.tier.mid .dmz::before{display:none}.bento{grid-template-columns:minmax(0,1fr)}.bx.wide{grid-column:auto}.bar span{margin-right:0}}
+@media(prefers-reduced-motion:reduce){.wire::after{animation:none;display:none}html{scroll-behavior:auto}.node{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></symbol>
+ <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7.5 3v5.5c0 4.6-3.1 8.3-7.5 9.5-4.4-1.2-7.5-4.9-7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.3-4.6"/></symbol>
+ <symbol id="i-switch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="7" width="19" height="10" rx="2.5"/><path d="M6.5 12h.01M9.5 12h.01M12.5 12h.01M15.5 12h.01M18 10.5v3"/></symbol>
+ <symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="3.5" width="16" height="7" rx="2"/><rect x="4" y="13.5" width="16" height="7" rx="2"/><path d="M7.5 7h.01M7.5 17h.01M11 7h5.5M11 17h5.5"/></symbol>
+ <symbol id="i-laptop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4.5" y="5" width="15" height="10" rx="1.5"/><path d="M2.5 19h19"/></symbol>
+ <symbol id="i-web" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 9h18M6.5 6.8h.01M9 6.8h.01"/><path d="M10 15.5l-2-2 2-2M14 11.5l2 2-2 2"/></symbol>
+ <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3.5 19.5h17"/><path d="M5 15l4-4 3.5 3 6.5-7"/></symbol>
+ <symbol id="i-disk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="12" cy="6" rx="7.5" ry="2.8"/><path d="M4.5 6v12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8V6M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></symbol>
+ <symbol id="i-ticket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7.5A1.5 1.5 0 015.5 6h13A1.5 1.5 0 0120 7.5V10a2 2 0 000 4v2.5a1.5 1.5 0 01-1.5 1.5h-13A1.5 1.5 0 014 16.5V14a2 2 0 000-4z"/><path d="M9 10h6M9 14h4"/></symbol>
+ <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2.5 2.5M14 9l2 2"/></symbol>
+</svg>
+
+<nav aria-label="Sections">
+ <div class="wrap">
+  <b>Loan Chappuis</b>
+  <div class="links">
+   <a href="#presentation">Présentation</a>
+   <a href="#realisations">Réalisations</a>
+   <a href="#competences">Compétences</a>
+   <a href="#zeropti">Zeropti</a>
+   <a href="#veille">Veille</a>
+   <a href="#conclusion">Conclusion</a>
+  </div>
+ </div>
+</nav>
+
+<header class="band hero" id="presentation">
+ <div class="wrap">
+  <p class="kick">Portfolio BTS SIO, option SISR</p>
+  <h1>Loan Chappuis.</h1>
+  <p class="lead">Étudiant en 1re année de BTS SIO option SISR à Lyon, titulaire d'un bac pro CIEL et passionné par l'intelligence artificielle. Je recherche une alternance en systèmes, réseaux et cybersécurité.</p>
+  <div class="ctas">
+   <a class="pill" href="#realisations">Voir mes réalisations</a>
+   <a class="more" href="#zeropti">Découvrir Zeropti ›</a>
+  </div>
+
+  <div class="two">
+   <div class="prose">
+    <p>Je m'appelle Loan Chappuis. Depuis septembre 2026, je suis en BTS Services informatiques aux organisations, option SISR (Solutions d'infrastructure, systèmes et réseaux), à Nexa Digital School, à Lyon.</p>
+    <p>Avant cela, j'ai suivi un bac professionnel CIEL (Cybersécurité, Informatique et réseaux, Électronique) à l'Institution Sainte-Anne Lamartine de Belley. Pendant ces trois années, j'ai fait six stages en entreprise, en France et en Suisse : câblage, contrôle, électricité, audiovisuel et domotique. Ce terrain m'a appris à travailler avec rigueur, en équipe, sur de vraies installations.</p>
+    <p>Je suis passionné par l'intelligence artificielle : je l'utilise, je suis son évolution de près et je m'intéresse à ce qu'elle change pour la cybersécurité. C'est aussi ce qui m'a poussé à créer Zeropti, mon projet personnel. Aujourd'hui, je souhaite mettre mes compétences au service d'une équipe, pour administrer, sécuriser et faire évoluer son infrastructure.</p>
+   </div>
+   <ol class="time" aria-label="Parcours">
+    <li><b>BTS SIO, option SISR</b><span>Nexa Digital School, Lyon · sept. 2026 à juil. 2028 (en cours)</span></li>
+    <li><b>Bac professionnel CIEL</b><span>Institution Sainte-Anne Lamartine, Belley · 2023 à 2026</span></li>
+    <li><b>Diplôme national du brevet</b><span>Collège Henri Dunant, Culoz · 2023</span></li>
+    <li><b>Zeropti</b><span>Projet personnel : logiciel Windows, serveur de licences et site web</span></li>
+   </ol>
+  </div>
+
+  <p class="sub">Expériences professionnelles</p>
+  <ol class="feed jobs">
+   <li><time>Févr. à mars 2026</time><div><h3>Stagiaire technicien en domotique</h3><p>Keck Électronique, Genève (Suisse)</p></div></li>
+   <li><time>Oct. 2025</time><div><h3>Stagiaire technicien audiovisuel</h3><p>Keck Électronique, Genève (Suisse)</p></div></li>
+   <li><time>Févr. 2025</time><div><h3>Stagiaire électricien</h3><p>A.T.M.E Des Champs, Belley</p></div></li>
+   <li><time>Déc. 2024</time><div><h3>Stagiaire technicien de contrôle</h3><p>Conductix-Wampfler, Belley</p></div></li>
+   <li><time>Nov. 2024</time><div><h3>Stagiaire monteur-câbleur</h3><p>Conductix-Wampfler, Belley</p></div></li>
+   <li><time>Juin 2024</time><div><h3>Stagiaire monteur-câbleur</h3><p>Conductix-Wampfler, Belley</p></div></li>
+  </ol>
+
+  <p class="sub">Mes compétences</p>
+  <div class="tiles">
+   <div class="tile"><h3>Réseaux</h3><ul><li>Gestion des adresses IP, DHCP, DNS et paramètres réseau</li><li>Configuration de switchs, routeurs et points d'accès Wi-Fi</li><li>Installation et configuration de réseaux locaux (LAN)</li></ul></div>
+   <div class="tile"><h3>Postes et maintenance</h3><ul><li>Installation et configuration de postes : Windows, logiciels, périphériques</li><li>Diagnostic de pannes, dépannage matériel et logiciel</li></ul></div>
+   <div class="tile"><h3>Domotique et audiovisuel</h3><ul><li>Installation et configuration de systèmes domotiques pilotés par tablette</li><li>Installation de systèmes home cinéma</li></ul></div>
+   <div class="tile"><h3>Web</h3><ul><li>Conception et développement de sites internet, dont un site e-commerce : <a href="https://chappuisdecor.framer.website/">chappuisdecor.framer.website</a></li><li>Le site zeropti.com, pour mon projet Zeropti</li></ul></div>
+   <div class="tile"><h3>Intelligence artificielle</h3><ul><li>Une vraie passion : je suis les nouveaux modèles et leurs usages</li><li>Utilisation de l'IA pour apprendre, coder et documenter</li><li>Veille sur les risques de l'IA en cybersécurité</li></ul></div>
+   <div class="tile"><h3>En bref</h3><ul><li>Rigoureux, curieux, avec l'esprit d'équipe</li><li>Anglais : niveau A2</li><li>Boxe anglaise en compétition</li><li>Basé à Lyon</li></ul></div>
+  </div>
+ </div>
+</header>
+
+<section class="band alt" id="realisations">
+ <div class="wrap">
+  <h2>Réalisations professionnelles.</h2>
+  <p class="intro">Sept travaux pratiques menés pendant la formation, sur une maquette d'entreprise en machines virtuelles. <strong>Pour chacun : l'objectif et les compétences mobilisées. « Voir le détail » ouvre les étapes, la configuration et les tests.</strong></p>
+
+  <div class="win" role="figure" aria-label="Topologie du réseau de travaux pratiques ; chaque machine renvoie vers la réalisation correspondante">
+   <div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>lab-sisr : topologie du réseau de TP</span></div>
+   <div class="topo">
+    <div class="tier"><a class="node" href="#tp-pfsense"><svg><use href="#i-globe"/></svg><span><b>Internet</b><small>Accès WAN</small></span></a></div>
+    <div class="wire"></div>
+    <div class="tier mid">
+     <a class="node" href="#tp-pfsense"><svg><use href="#i-shield"/></svg><span><b>pfSense</b><small>Pare-feu, NAT, VPN</small></span></a>
+     <a class="node dmz" href="#tp-web"><svg><use href="#i-web"/></svg><span><b>DMZ</b><small>Serveur web HTTPS</small></span></a>
+    </div>
+    <div class="wire"></div>
+    <div class="tier"><a class="node" href="#tp-vlan"><svg><use href="#i-switch"/></svg><span><b>Switch Cisco</b><small>VLAN, trunk 802.1Q</small></span></a></div>
+    <div class="wire"></div>
+    <div class="vlans">
+     <div class="vlan"><h4>VLAN 10 · Serveurs</h4>
+      <a class="node" href="#tp-ad"><svg><use href="#i-server"/></svg><span><b>AD DS, DNS, DHCP</b><small>Windows Server</small></span></a>
+      <a class="node" href="#tp-glpi"><svg><use href="#i-ticket"/></svg><span><b>GLPI</b><small>Parc et assistance</small></span></a>
+      <a class="node" href="#tp-zabbix"><svg><use href="#i-chart"/></svg><span><b>Zabbix</b><small>Supervision</small></span></a>
+     </div>
+     <div class="vlan"><h4>VLAN 20 · Utilisateurs</h4>
+      <a class="node" href="#tp-ad"><svg><use href="#i-laptop"/></svg><span><b>Postes Windows 11</b><small>Joints au domaine</small></span></a>
+      <a class="node" href="#tp-backup"><svg><use href="#i-disk"/></svg><span><b>Données partagées</b><small>Sauvegardées</small></span></a>
+     </div>
+     <div class="vlan"><h4>VLAN 99 · Administration</h4>
+      <a class="node" href="#tp-web"><svg><use href="#i-key"/></svg><span><b>Poste admin</b><small>SSH par clé</small></span></a>
+      <a class="node" href="#tp-vlan"><svg><use href="#i-switch"/></svg><span><b>Gestion réseau</b><small>Accès restreint</small></span></a>
+     </div>
+    </div>
+   </div>
+  </div>
+  <p class="cap">La maquette de TP : cliquez sur une machine pour ouvrir la réalisation correspondante.</p>
+  <div class="cards" id="cards"></div>
+ </div>
+</section>
+
+<section class="band" id="competences">
+ <div class="wrap">
+  <h2>Tableau de synthèse.</h2>
+  <p class="intro">Chaque réalisation, croisée avec les compétences du référentiel du BTS SIO. <strong>Les trois blocs sont couverts.</strong></p>
+  <div class="matrix scroll" id="matrix"></div>
+  <div class="legend" id="legend"></div>
+ </div>
+</section>
+
+<section class="band zero" id="zeropti">
+ <div class="wrap">
+  <h2>Zeropti.</h2>
+  <p class="intro">Mon projet personnel : un logiciel Windows qui prépare le PC pour le jeu, en un clic, à commencer par Fortnite. Je l'ai conçu, développé, sécurisé et mis en ligne seul. <a href="https://zeropti.com">zeropti.com ›</a></p>
+  <div class="bento">
+   <div class="bx wide"><h3>Un clic. Dix-neuf étapes. Tout réversible.</h3><p>Le One Click règle l'écran, le démarrage, les services, l'alimentation, les pilotes NVIDIA et AMD, puis le profil du jeu. Chaque réglage est sauvegardé et relu avant d'être modifié, et l'onglet Restauration remet tout comme avant. Les gains dépendent du matériel : je ne promets aucun chiffre.</p></div>
+   <div class="bx"><h3>Sécurité d'abord</h3><p>Zeropti ne touche jamais à Defender, au pare-feu, à Windows Update, à Secure Boot, au TPM ni aux anti-triche. Les services passent en Manuel, jamais en Désactivé, après vérification de leurs dépendances.</p></div>
+   <div class="bx"><h3>Serveur de licences</h3><p>Cloudflare Workers et base D1. Jetons signés en ECDSA P-256, clés jamais stockées en clair (SHA-256), empreinte du PC pseudonymisée, journaux purgés automatiquement.</p></div>
+   <div class="bx"><h3>Mises à jour signées</h3><p>Annonce de version signée par le serveur, installateur publié sur GitHub Releases, contrôle SHA-256 et de la taille avant toute installation.</p></div>
+   <div class="bx"><h3>Site zeropti.com</h3><p>Next.js et TypeScript sur Cloudflare Workers, comptes Supabase, paiement Stripe avec webhooks vérifiés côté serveur, HTTPS et HSTS. PageSpeed Insights : 100 dans les quatre catégories sur l'accueil.</p></div>
+   <div class="bx"><h3>Zeropti OS</h3><p>Une version allégée de Windows 11 basée sur AtlasOS, sous licence GPLv3, installée par un outil dérivé d'Atlas Manager, avec téléchargements vérifiés par SHA-256.</p></div>
+   <div class="bx"><h3>Outils</h3><p>Les technologies que j'ai utilisées sur le projet.</p><div class="stack"><span>C# .NET 10</span><span>WPF</span><span>NVAPI</span><span>AMD ADLX</span><span>Inno Setup</span><span>Node.js</span><span>Next.js</span><span>SQL</span><span>Cloudflare</span><span>Stripe</span></div></div>
+  </div>
+  <div class="learn">
+   <div class="bx"><h3>Compétences mobilisées</h3><div class="chips" id="zchips"></div></div>
+   <div class="bx"><h3>Ce que j'en retiens</h3><p>Zeropti m'a appris à travailler comme sur un vrai produit : rédiger un cahier des charges, tester avant de livrer, versionner, documenter, et surtout ne jamais compromettre la sécurité de l'utilisateur pour un gain de performance. Chaque modification doit pouvoir être annulée.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="veille">
+ <div class="wrap">
+  <h2>Veille : l'IA et la cybersécurité.</h2>
+  <p class="intro">Ma veille technologique porte sur un sujet qui bouge chaque semaine : <strong>l'intelligence artificielle donne de nouvelles armes aux attaquants.</strong> Je la mène surtout sur X, en suivant des chercheurs et des organismes officiels, puis je vérifie chaque information dans sa source d'origine.</p>
+
+  <p class="sub">Ce qui s'est passé</p>
+  <ol class="feed">
+   <li><time>Février 2024</time><div><h3>Une visioconférence entièrement truquée</h3><p>À Hong Kong, un employé du groupe d'ingénierie Arup participe à un appel vidéo avec ce qu'il croit être son directeur financier et des collègues. Tous sont des deepfakes. Il effectue 15 virements, pour environ 25 millions de dollars. L'affaire est confirmée par Arup en mai 2024.</p><p class="src"><a href="https://fortune.com/europe/2024/05/17/arup-deepfake-fraud-scam-victim-hong-kong-25-million-cfo/">Fortune</a><a href="https://www.scmp.com/news/hong-kong/law-and-crime/article/3263151/uk-multinational-arup-confirmed-victim-hk200-million-deepfake-scam-used-digital-version-cfo-dupe">South China Morning Post</a></p></div></li>
+   <li><time>Novembre 2025</time><div><h3>Des malwares qui interrogent une IA pendant l'attaque</h3><p>Google décrit PROMPTFLUX, un programme expérimental qui demande au modèle Gemini de réécrire son propre code toutes les heures pour échapper aux antivirus, et PROMPTSTEAL, utilisé par le groupe russe APT28 contre l'Ukraine pour générer ses commandes à la volée.</p><p class="src"><a href="https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools">Google Threat Intelligence Group</a></p></div></li>
+   <li><time>Novembre 2025</time><div><h3>Une campagne d'espionnage menée en grande partie par une IA</h3><p>Anthropic révèle qu'un groupe qu'il attribue à l'État chinois a détourné l'outil Claude Code contre une trentaine d'organisations. Selon Anthropic, l'IA a exécuté 80 à 90 % du travail technique : reconnaissance, recherche de failles, vol d'identifiants. Quelques intrusions ont réussi. Des experts ont toutefois mis en doute le niveau réel d'autonomie.</p><p class="src"><a href="https://assets.anthropic.com/m/ec212e6566a0d47/original/Disrupting-the-first-reported-AI-orchestrated-cyber-espionage-campaign.pdf">Rapport Anthropic (PDF)</a><a href="https://www.bleepingcomputer.com/news/security/anthropic-claims-of-claude-ai-automated-cyberattacks-met-with-doubt/">BleepingComputer, les critiques</a></p></div></li>
+   <li><time>Février 2026</time><div><h3>L'ANSSI fait le point pour la France</h3><p>Dans sa synthèse sur l'IA générative, l'ANSSI constate que des attaquants l'utilisent à plusieurs étapes : profiler les victimes, préparer l'hameçonnage, écrire du code malveillant. Elle n'a pas de preuve d'attaque menée à 100 % par une IA, mais signale des sites frauduleux générés par IA et des modèles piégés proposés au téléchargement.</p><p class="src"><a href="https://cyber.gouv.fr/actualites/synthese-de-la-menace-sur-lia-generative-face-aux-attaques-informatiques/">ANSSI</a><a href="https://www.cert.ssi.gouv.fr/uploads/CERTFR-2026-CTI-001.pdf">CERT-FR, CERTFR-2026-CTI-001 (PDF)</a></p></div></li>
+   <li><time>Octobre 2026</time><div><h3>Microsoft : l'avantage est aux attaquants</h3><p>Le Digital Defense Report 2026 estime qu'à court terme, l'IA avantage les attaquants. Une fois dans un réseau, elle réduit de plusieurs jours à quelques minutes la recherche d'identifiants, les déplacements d'une machine à l'autre et le vol de données.</p><p class="src"><a href="https://www.microsoft.com/en-us/security/blog/2026/10/01/insights-from-the-2026-microsoft-digital-defense-report/">Microsoft Security</a><a href="https://www.infosecurity-magazine.com/news/microsoft-ai-attack-time-minutes/">Infosecurity Magazine</a></p></div></li>
+  </ol>
+
+  <p class="sub">Pourquoi c'est dangereux</p>
+  <div class="tiles risks">
+   <div class="tile"><h3>Des attaquants moins qualifiés</h3><p>Une IA explique, corrige et écrit du code. Un débutant peut produire un outil d'attaque qu'il n'aurait jamais su écrire seul.</p></div>
+   <div class="tile"><h3>Un hameçonnage parfait</h3><p>Fini les fautes d'orthographe : les messages sont personnalisés pour chaque victime, dans sa langue, et envoyés en masse.</p></div>
+   <div class="tile"><h3>Des voix et des visages faux</h3><p>Un deepfake imite un directeur au téléphone ou en vidéo. Reconnaître quelqu'un ne suffit plus pour valider une demande.</p></div>
+   <div class="tile"><h3>Des attaques plus rapides</h3><p>Les failles sont exploitées plus vite après leur découverte, et une intrusion progresse en minutes : les équipes ont moins de temps pour réagir.</p></div>
+   <div class="tile"><h3>Des malwares qui changent de forme</h3><p>Un code qui se réécrit sans cesse ne ressemble jamais à ce que l'antivirus connaît déjà.</p></div>
+   <div class="tile"><h3>L'IA devient elle-même une cible</h3><p>Avec l'injection de prompt, un simple texte caché dans une page ou un e-mail peut pousser un assistant IA à divulguer des données ou à agir à la place de l'utilisateur.</p></div>
+  </div>
+
+  <p class="sub">Les comptes que je suis sur X</p>
+  <div class="people">
+   <div class="person"><span class="av">AN</span><b>ANSSI</b><a href="https://x.com/ANSSI_FR">@ANSSI_FR</a><p>L'agence nationale de la cybersécurité : alertes, guides et publications officielles, dont sa synthèse sur l'IA générative.</p></div>
+   <div class="person"><span class="av">CM</span><b>Cybermalveillance.gouv.fr</b><a href="https://x.com/cybervictimes">@cybervictimes</a><p>Le dispositif national d'aide aux victimes : arnaques en cours et conseils simples pour le grand public.</p></div>
+   <div class="person"><span class="av">MH</span><b>Mikko Hyppönen</b><a href="https://x.com/mikko">@mikko</a><p>Chercheur finlandais en sécurité, actif depuis plus de trente ans. Il alerte sur les deepfakes, les campagnes de malware automatisées et les failles trouvées par l'IA.</p></div>
+   <div class="person"><span class="av">SW</span><b>Simon Willison</b><a href="https://x.com/simonw">@simonw</a><p>Développeur qui a donné son nom à l'« injection de prompt » en 2022. Il documente les failles des assistants et des agents IA.</p></div>
+   <div class="person"><span class="av">JR</span><b>Johann Rehberger</b><a href="https://x.com/wunderwuzzi23">@wunderwuzzi23</a><p>Chercheur en red team (blog Embrace The Red). Il démontre des injections de prompt contre Copilot, Gemini, ChatGPT et d'autres agents.</p></div>
+   <div class="person"><span class="av">VX</span><b>vx-underground</b><a href="https://x.com/vxunderground">@vxunderground</a><p>Une grande collection publique d'échantillons de malwares et d'articles de recherche, très suivie par les analystes.</p></div>
+   <div class="person"><span class="av">PL</span><b>Pliny the Liberator</b><a href="https://x.com/elder_plinius">@elder_plinius</a><p>Publie des contournements des garde-fous des modèles d'IA peu après leur sortie : la preuve que ces protections restent fragiles.</p></div>
+   <div class="person"><span class="av">DM</span><b>Daniel Miessler</b><a href="https://x.com/DanielMiessler">@DanielMiessler</a><p>Spécialiste de la sécurité, il analyse comment l'IA transforme le travail des attaquants et des défenseurs.</p></div>
+  </div>
+  <p class="cap left">Liens vers les profils publics. Je ne recopie pas leurs publications : je les lis, puis je remonte à la source citée.</p>
+
+  <p class="sub">Ce que j'en retiens pour mon futur métier</p>
+  <div class="keep">
+   <ul>
+    <li><b>Valider hors canal.</b> Un virement ou un changement de mot de passe demandé par e-mail, téléphone ou vidéo se confirme par un autre moyen, déjà connu.</li>
+    <li><b>Double authentification partout.</b> Un mot de passe volé par un hameçonnage réussi ne doit pas suffire.</li>
+    <li><b>Mettre à jour vite.</b> Si les failles sont exploitées en moins d'une journée, les correctifs ne peuvent plus attendre le mois suivant.</li>
+   </ul>
+   <ul>
+    <li><b>Segmenter et superviser.</b> Les VLAN, le pare-feu et Zabbix de mes TP limitent et révèlent une intrusion qui avance en minutes.</li>
+    <li><b>Droits minimaux, aussi pour l'IA.</b> Un assistant ou un agent IA ne doit accéder qu'aux données et aux actions strictement nécessaires.</li>
+    <li><b>Sensibiliser.</b> Les utilisateurs doivent savoir qu'une voix ou un visage familier peut être imité.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="band end" id="conclusion">
+ <div class="wrap">
+  <h2>Conclusion.</h2>
+  <p class="intro">Du bac pro CIEL et de mes six stages au BTS SIO, je construis des compétences concrètes en réseau, en système et en cybersécurité, mises en pratique dans des travaux pratiques proches du terrain.</p>
+  <p class="intro">Zeropti montre ma capacité à mener seul un projet complet, avec la sécurité comme règle de base, et ma passion pour l'IA me pousse à suivre de près les nouvelles menaces. Je recherche aujourd'hui une alternance en systèmes, réseaux et cybersécurité pour continuer à progresser au sein d'une équipe.</p>
+  <div class="goals">
+   <div class="tile alt"><h3>Concevoir</h3><p>Plan d'adressage, VLAN, DMZ : une infrastructure pensée avant d'être installée.</p></div>
+   <div class="tile alt"><h3>Exploiter</h3><p>Annuaire, parc, supervision et sauvegardes : un service qui tourne et qui se dépanne.</p></div>
+   <div class="tile alt"><h3>Protéger</h3><p>Pare-feu, chiffrement, droits minimaux : la sécurité intégrée à chaque étape.</p></div>
+  </div>
+  <p class="sub" id="apres">Et après le BTS ?</p>
+  <div class="goals next">
+   <div class="tile alt"><h3>Mener Zeropti à bien</h3><p>Aller au bout de mon projet, puis continuer à le faire évoluer : de nouveaux jeux compatibles, de nouvelles fonctionnalités, toujours sans compromettre la sécurité.</p></div>
+   <div class="tile alt"><h3>Lancer d'autres projets</h3><p>À côté, créer de nouveaux projets personnels : c'est en construisant de vrais produits que j'apprends le plus.</p></div>
+   <div class="tile alt"><h3>Travailler dans l'IA</h3><p>Exercer un métier dans l'intelligence artificielle, le domaine qui me passionne, en m'appuyant sur mes bases en systèmes, réseaux et cybersécurité.</p></div>
+  </div>
+  <div class="ctas"><a class="pill" href="#presentation">Revenir au début</a><a class="more" href="https://zeropti.com">Visiter zeropti.com ›</a></div>
+ </div>
+</section>
+
+<footer><div class="wrap"><span>Loan Chappuis · Portfolio BTS SIO option SISR</span><span>2026</span></div></footer>
+
+<script>
+{
+const COMP={
+ "B1.1":[1,"Gérer le patrimoine informatique"],
+ "B1.2":[1,"Répondre aux incidents et aux demandes d'assistance"],
+ "B1.3":[1,"Développer la présence en ligne de l'organisation"],
+ "B1.4":[1,"Travailler en mode projet"],
+ "B1.5":[1,"Mettre à disposition des utilisateurs un service informatique"],
+ "B1.6":[1,"Organiser son développement professionnel"],
+ "B2.1":[2,"Concevoir une solution d'infrastructure réseau"],
+ "B2.2":[2,"Installer, tester et déployer une solution d'infrastructure réseau"],
+ "B2.3":[2,"Exploiter, dépanner et superviser une solution d'infrastructure réseau"],
+ "B3.1":[3,"Protéger les données à caractère personnel"],
+ "B3.2":[3,"Préserver l'identité numérique de l'organisation"],
+ "B3.3":[3,"Sécuriser les équipements et les usages des utilisateurs"],
+ "B3.4":[3,"Garantir la disponibilité, l'intégrité et la confidentialité des services et des données"],
+ "B3.5":[3,"Cybersécuriser une infrastructure réseau, un système, un service"]
+};
+const BLOCS={1:"Bloc 1 · Support et mise à disposition de services",2:"Bloc 2 · Administration des systèmes et des réseaux (SISR)",3:"Bloc 3 · Cybersécurité des services informatiques"};
+const TP=[
+ {id:"tp-ad",t:"Annuaire Active Directory, DNS et DHCP",env:"Windows Server 2022 · Windows 11 · PowerShell",
+  ctx:"Une PME fictive gère ses comptes poste par poste : chaque nouvel employé demande une intervention sur sa machine, et les mots de passe ne suivent aucune règle.",
+  obj:"Centraliser les comptes, les droits et l'adressage IP sur un serveur, pour que chaque employé se connecte à n'importe quel poste avec un seul compte.",
+  did:["Installation des rôles AD DS, DNS et DHCP sur Windows Server, avec une adresse IP fixe (192.168.10.10)","Création de la forêt et du domaine entreprise.local, le serveur devenant contrôleur de domaine","Organisation en unités d'organisation par service (Direction, Comptabilité, Informatique) et groupes de sécurité","Création des comptes utilisateurs, en partie par script PowerShell","Autorisation du serveur DHCP dans l'annuaire, étendue pour le VLAN 20 avec passerelle et DNS","Stratégies de groupe : longueur et complexité des mots de passe, verrouillage après inactivité, lecteur réseau mappé selon le service","Jonction des postes Windows 11 au domaine et tests de connexion"],
+  cfg:`# Rôles et domaine
+Install-WindowsFeature AD-Domain-Services,DNS,DHCP -IncludeManagementTools
+Install-ADDSForest -DomainName "entreprise.local" -InstallDns
+
+# Unité d'organisation et compte
+New-ADOrganizationalUnit -Name "Comptabilite" -Path "DC=entreprise,DC=local"
+New-ADUser -Name "Julie Martin" -SamAccountName "jmartin" \`
+  -Path "OU=Comptabilite,DC=entreprise,DC=local" \`
+  -AccountPassword (Read-Host -AsSecureString) -Enabled $true
+
+# DHCP autorisé dans l'AD, étendue du VLAN 20
+Add-DhcpServerInDC -DnsName "srv-ad.entreprise.local" -IPAddress 192.168.10.10
+Add-DhcpServerv4Scope -Name "VLAN20" -StartRange 192.168.20.50 \`
+  -EndRange 192.168.20.200 -SubnetMask 255.255.255.0
+Set-DhcpServerv4OptionValue -ScopeId 192.168.20.0 \`
+  -Router 192.168.20.254 -DnsServer 192.168.10.10`,
+  tests:["ipconfig /all sur un poste : adresse reçue dans l'étendue, DNS 192.168.10.10","nslookup srv-ad.entreprise.local : le nom est bien résolu","gpresult /r : les stratégies de groupe sont appliquées","Connexion avec le compte jmartin sur deux postes différents"],
+  warn:"Le serveur DHCP est dans le VLAN 10 alors que les postes sont dans le VLAN 20 : sans relais DHCP (ip helper-address) sur la passerelle du VLAN 20, les postes n'obtiennent aucune adresse.",
+  c:{"B1.1":"Comptes, groupes et postes rangés et inventoriés dans des unités d'organisation.","B1.5":"Chaque employé reçoit un compte, une adresse IP automatique et son lecteur réseau.","B2.2":"Installation, configuration et test des rôles AD DS, DNS et DHCP.","B3.3":"Stratégies de groupe imposant des mots de passe robustes et le verrouillage des sessions."}},
+ {id:"tp-vlan",t:"Segmentation VLAN et routage inter-VLAN",env:"Cisco Packet Tracer · switch 2960 · routeur Cisco",
+  ctx:"Tout le réseau de l'entreprise est à plat : un poste infecté peut joindre directement les serveurs et les équipements d'administration.",
+  obj:"Découper le réseau en VLAN par usage, les faire communiquer par un routeur, et réserver le VLAN d'administration aux seuls administrateurs.",
+  did:["Plan d'adressage : VLAN 10 serveurs (192.168.10.0/24), VLAN 20 utilisateurs (192.168.20.0/24), VLAN 99 administration (192.168.99.0/24)","Création et nommage des VLAN sur le switch, ports d'accès affectés à chaque VLAN","Liaison trunk 802.1Q entre le switch et le routeur","Routage inter-VLAN par sous-interfaces (router-on-a-stick), une passerelle .254 par VLAN","Relais DHCP vers le serveur du VLAN 10","Liste de contrôle d'accès interdisant au VLAN 20 de joindre le VLAN 99","Schéma réseau et tableau d'adressage rédigés pour la documentation"],
+  cfg:`! Switch
+vlan 10
+ name SERVEURS
+vlan 20
+ name UTILISATEURS
+vlan 99
+ name ADMIN
+interface range fa0/1 - 10
+ switchport mode access
+ switchport access vlan 20
+interface g0/1
+ switchport mode trunk
+
+! Routeur
+interface g0/0
+ no shutdown
+interface g0/0.20
+ encapsulation dot1Q 20
+ ip address 192.168.20.254 255.255.255.0
+ ip helper-address 192.168.10.10
+ ip access-group PROTEGE-ADMIN in
+ip access-list extended PROTEGE-ADMIN
+ deny ip 192.168.20.0 0.0.0.255 192.168.99.0 0.0.0.255
+ permit ip any any`,
+  tests:["show vlan brief : chaque port est dans le bon VLAN","show interfaces trunk : le trunk transporte les VLAN 10, 20 et 99","Ping d'un poste du VLAN 20 vers un serveur du VLAN 10 : réussi","Ping du VLAN 20 vers le VLAN 99 : bloqué par la liste d'accès"],
+  warn:"Le VLAN natif doit être le même des deux côtés du trunk, et l'interface physique du routeur doit être activée (no shutdown) : sinon aucune sous-interface ne répond.",
+  c:{"B2.1":"Plan d'adressage et découpage du réseau en VLAN selon les usages.","B2.2":"Configuration du switch et du routeur, puis tests de connectivité.","B2.3":"Diagnostic avec les commandes show et correction des erreurs de trunk.","B3.5":"Isolement du VLAN d'administration par une liste de contrôle d'accès."}},
+ {id:"tp-pfsense",t:"Pare-feu pfSense, DMZ et VPN",env:"pfSense · machines virtuelles · OpenVPN",
+  ctx:"L'entreprise veut publier son site web et permettre le télétravail, sans exposer son réseau interne à Internet.",
+  obj:"Filtrer tous les flux entre Internet, le réseau interne et une DMZ, n'exposer que le serveur web, et ouvrir un accès distant chiffré.",
+  did:["Installation de pfSense en machine virtuelle avec trois interfaces : WAN, LAN et DMZ","Politique par défaut « tout bloquer sauf l'autorisé »","Redirection de port (NAT) du HTTPS vers le serveur web de la DMZ","Règles interdisant à la DMZ de joindre le réseau interne","Autorité de certification interne, puis serveur OpenVPN d'accès distant avec un certificat par utilisateur","Export de la configuration du client VPN et test depuis l'extérieur","Lecture des journaux du pare-feu pour vérifier les flux bloqués"],
+  cfg:`Interfaces
+  WAN   adresse fournie par la box
+  LAN   vers le switch (réseaux internes)
+  DMZ   172.16.0.254/24
+
+Pare-feu > NAT > Redirection de port
+  WAN  TCP 443  ->  172.16.0.10:443   serveur web
+
+Pare-feu > Règles (lues de haut en bas)
+  DMZ  Bloquer    DMZ net -> LAN net
+  DMZ  Autoriser  DMZ net -> any  ports 80, 443
+  LAN  Autoriser  LAN net -> any
+
+VPN > OpenVPN (accès distant)
+  UDP 1194, certificat par utilisateur
+  Réseau du tunnel 10.8.0.0/24`,
+  tests:["Depuis l'extérieur, le site s'affiche en HTTPS par l'adresse WAN","Depuis la DMZ, un ping vers le réseau interne est bloqué","Un client OpenVPN connecté accède au serveur de fichiers interne","Status > System Logs > Firewall montre les connexions bloquées"],
+  warn:"L'ordre des règles compte : pfSense applique la première qui correspond. Une règle « tout autoriser » placée trop haut annule tous les blocages situés en dessous.",
+  c:{"B2.1":"Découpage en zones WAN, LAN et DMZ avant l'installation.","B2.2":"Installation de pfSense, création des interfaces, du NAT et des règles.","B3.4":"VPN chiffré par certificats pour la confidentialité des accès distants.","B3.5":"Filtrage « tout bloquer par défaut » et exposition d'un seul service."}},
+ {id:"tp-glpi",t:"Gestion de parc et assistance avec GLPI",env:"Debian · Apache · MariaDB · PHP · GLPI",
+  ctx:"Le service informatique ne sait pas précisément quel matériel il possède, et les demandes des utilisateurs arrivent par oral ou par e-mail, sans suivi.",
+  obj:"Disposer d'un inventaire automatique du parc et d'un outil de tickets pour suivre chaque demande jusqu'à sa résolution.",
+  did:["Installation du socle Apache, PHP et MariaDB sur Debian","Création de la base de données et d'un utilisateur dédié à GLPI","Installation de GLPI par l'interface web, puis suppression du fichier d'installation","Liaison avec l'annuaire Active Directory (LDAP) : les employés se connectent avec leur compte du domaine","Déploiement de l'agent GLPI sur les postes pour l'inventaire automatique","Profils et droits : un utilisateur ne voit que ses propres tickets","Catégories, priorités et traitement de tickets avec suivi, puis articles dans la base de connaissances"],
+  cfg:`apt install apache2 mariadb-server php php-mysql php-curl php-gd \\
+  php-intl php-xml php-zip php-bz2 php-mbstring php-ldap
+
+mysql -u root -p
+CREATE DATABASE glpi;
+CREATE USER 'glpi'@'localhost' IDENTIFIED BY 'mot_de_passe_fort';
+GRANT ALL PRIVILEGES ON glpi.* TO 'glpi'@'localhost';
+
+# Sur un poste : envoi de l'inventaire au serveur GLPI
+glpi-agent --server http://192.168.10.20/`,
+  tests:["Parc > Ordinateurs : les postes apparaissent avec leur matériel et leurs logiciels","Connexion d'un employé avec son compte du domaine","Ticket créé par un employé, pris en charge, suivi puis résolu","Un compte « utilisateur » ne voit pas les tickets des autres"],
+  warn:"GLPI crée des comptes par défaut (glpi, tech, normal, post-only) avec des mots de passe connus de tous : il faut les changer ou les désactiver dès la fin de l'installation.",
+  c:{"B1.1":"Inventaire automatique du matériel et des logiciels du parc.","B1.2":"Traitement des tickets : prise en charge, suivi, résolution et clôture.","B1.5":"Service d'assistance ouvert aux employés avec leur compte du domaine.","B3.1":"Profils qui limitent l'accès aux informations personnelles des utilisateurs."}},
+ {id:"tp-zabbix",t:"Supervision avec Zabbix",env:"Debian · Zabbix · agents · SNMP",
+  ctx:"Les pannes sont découvertes quand les utilisateurs se plaignent : un disque plein ou un service arrêté passe inaperçu pendant des heures.",
+  obj:"Surveiller en continu les serveurs et le switch, et recevoir une alerte dès qu'un seuil est dépassé ou qu'un service tombe.",
+  did:["Installation du serveur Zabbix, de sa base de données et de son interface web depuis le dépôt officiel","Installation et configuration des agents sur les serveurs Windows et Linux","Activation de SNMP en lecture seule sur le switch Cisco","Ajout des hôtes avec les modèles adaptés (Linux, Windows, Cisco)","Déclencheurs : disque presque plein, processeur saturé, service web arrêté","Tableau de bord de l'infrastructure","Pannes provoquées volontairement pour valider chaque alerte"],
+  cfg:`# Serveur (après ajout du dépôt officiel Zabbix)
+apt install zabbix-server-mysql zabbix-frontend-php \\
+  zabbix-apache-conf zabbix-sql-scripts zabbix-agent
+
+# /etc/zabbix/zabbix_agentd.conf sur chaque serveur Linux
+Server=192.168.10.30
+ServerActive=192.168.10.30
+Hostname=srv-web
+
+# Switch Cisco : SNMP en lecture seule
+snmp-server community supervision-ro RO
+
+# Déclencheur : disque à plus de 90 %
+last(/srv-web/vfs.fs.size[/,pused])>90`,
+  tests:["Tous les hôtes apparaissent disponibles (icône ZBX en vert)","Arrêt volontaire d'Apache : alerte « service web arrêté »","Remplissage d'un disque de test : alerte « disque presque plein »","Redémarrage du service : le problème passe en « résolu » tout seul"],
+  warn:"Ne jamais laisser la communauté SNMP « public », connue de tous. En production, on préfère SNMPv3, qui authentifie et chiffre les échanges.",
+  c:{"B1.2":"Incidents détectés avant que les utilisateurs ne les signalent.","B2.3":"Supervision des serveurs et du switch, seuils d'alerte et tableau de bord.","B3.4":"Suivi de la disponibilité des services critiques."}},
+ {id:"tp-web",t:"Serveur web Linux sécurisé",env:"Debian · Apache · OpenSSL · SSH · UFW",
+  ctx:"Le site de l'entreprise doit être accessible depuis Internet, ce qui en fait la machine la plus exposée du réseau.",
+  obj:"Publier le site en HTTPS dans la DMZ, avec un serveur réduit au strict nécessaire et une administration à distance sécurisée.",
+  did:["Installation de Debian sans interface graphique, puis d'Apache","Hôte virtuel dédié au site et activation du module SSL","Création d'un certificat TLS et redirection permanente de HTTP vers HTTPS","Authentification SSH par clé uniquement et connexion root interdite","Pare-feu local UFW : web ouvert à tous, SSH seulement depuis le VLAN d'administration","Placement du serveur dans la DMZ derrière pfSense","Tests depuis l'extérieur et depuis le réseau interne"],
+  cfg:`apt install apache2 ufw
+a2enmod ssl
+openssl req -x509 -nodes -days 365 -newkey rsa:2048 \\
+  -keyout /etc/ssl/private/site.key -out /etc/ssl/certs/site.crt
+
+# /etc/apache2/sites-available/site.conf
+<VirtualHost *:80>
+  ServerName www.entreprise.local
+  Redirect permanent / https://www.entreprise.local/
+</VirtualHost>
+<VirtualHost *:443>
+  ServerName www.entreprise.local
+  DocumentRoot /var/www/site
+  SSLEngine on
+  SSLCertificateFile /etc/ssl/certs/site.crt
+  SSLCertificateKeyFile /etc/ssl/private/site.key
+</VirtualHost>
+
+# /etc/ssh/sshd_config
+PermitRootLogin no
+PasswordAuthentication no
+
+# Pare-feu local
+ufw allow 80/tcp
+ufw allow 443/tcp
+ufw allow from 192.168.99.0/24 to any port 22 proto tcp
+ufw enable`,
+  tests:["curl -I http://www.entreprise.local : réponse 301 vers HTTPS","Connexion SSH par mot de passe refusée, par clé acceptée","Connexion SSH en root refusée","Depuis l'extérieur, seuls les ports 80 et 443 répondent"],
+  warn:"Garder une session SSH ouverte pendant le test de la clé, pour ne pas s'enfermer dehors. Un certificat auto-signé déclenche une alerte du navigateur : en production, on utilise une autorité reconnue comme Let's Encrypt.",
+  c:{"B1.3":"Mise en ligne du site de l'organisation.","B2.2":"Installation et configuration d'Apache et de l'hôte virtuel.","B3.2":"HTTPS et certificat : les visiteurs savent qu'ils sont sur le vrai site de l'organisation.","B3.3":"SSH par clé et compte root interdit.","B3.5":"Pare-feu local et placement du serveur en DMZ."}},
+ {id:"tp-backup",t:"Sauvegarde et restauration des données",env:"Windows Server Backup · NAS · Planificateur de tâches",
+  ctx:"Les dossiers partagés de l'entreprise n'ont aucune copie : une panne de disque ou un rançongiciel ferait tout perdre.",
+  obj:"Mettre en place des sauvegardes automatiques, isolées de la production, et prouver qu'on sait restaurer.",
+  did:["Recensement des données et des serveurs à protéger","Politique inspirée de la règle 3-2-1 : trois copies, deux supports, une copie hors du réseau de production","Sauvegarde du serveur et des dossiers partagés vers un NAS, avec un compte dédié","Planification chaque soir avec le Planificateur de tâches","Copie régulière sur un support déconnecté","Tests de restauration d'un dossier, puis du serveur complet sur une machine vierge","Procédure de restauration écrite pour l'équipe"],
+  cfg:`# Sauvegarde du système et des partages vers le NAS
+wbadmin start backup -backupTarget:\\\\nas\\sauvegardes \`
+  -include:D:\\Partages -allCritical -quiet
+
+# Liste des sauvegardes disponibles
+wbadmin get versions -backupTarget:\\\\nas\\sauvegardes
+
+# Restauration d'un dossier
+wbadmin start recovery -version:12/05/2026-21:00 -itemType:File \`
+  -items:D:\\Partages\\Compta -backupTarget:\\\\nas\\sauvegardes -recursive`,
+  tests:["wbadmin get versions : la sauvegarde de la veille est présente","Dossier supprimé volontairement, puis restauré à l'identique","Restauration complète du serveur sur une machine virtuelle vierge","Journal du Planificateur de tâches : exécution réussie chaque soir"],
+  warn:"Une sauvegarde jamais testée n'est pas une sauvegarde. Le compte qui écrit sur le NAS ne doit pas être administrateur du domaine : sinon, un rançongiciel pourrait chiffrer aussi les sauvegardes.",
+  c:{"B1.1":"Recensement des données et des serveurs à protéger.","B2.3":"Sauvegardes planifiées et vérification de leurs journaux.","B3.1":"Les données personnelles des employés sont protégées contre la perte.","B3.4":"Disponibilité et intégrité des données, prouvées par des restaurations testées."}}
+];
+const ZERO=["B1.3","B1.4","B1.5","B1.6","B2.2","B3.1","B3.2","B3.3","B3.4"];
+const ROWS=[...TP.map(x=>({id:x.id,t:x.t,c:Object.keys(x.c)})),{id:"zeropti",t:"Projet personnel Zeropti",c:ZERO},{id:"veille",t:"Veille IA et cybersécurité",c:["B1.6","B3.3"]},{id:"presentation",t:"Ce portfolio en ligne",c:["B1.3","B1.6"]}];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[m]);
+const chip=k=>`<span class="chip k${COMP[k][0]}"><b>${k}</b>${COMP[k][1]}</span>`;
+document.getElementById("cards").innerHTML=TP.map((x,i)=>`<article class="card" id="${x.id}">
+<span class="env">${x.env}</span><h3>${x.t}</h3><p>${x.obj}</p>
+<div class="chips">${Object.keys(x.c).map(chip).join("")}</div>
+<details><summary>Voir le détail</summary><div class="det">
+<p>${x.ctx}</p>
+<h4>Ce que j'ai fait</h4><ol>${x.did.map(d=>`<li>${d}</li>`).join("")}</ol>
+<div class="codeh"><h4>Extrait de configuration</h4><button type="button" class="copy" data-i="${i}">Copier</button></div><pre><code>${esc(x.cfg)}</code></pre>
+<h4>Tests et vérifications</h4><ul>${x.tests.map(d=>`<li>${d}</li>`).join("")}</ul>
+<div class="warn"><b>Point d'attention</b><p>${x.warn}</p></div>
+<h4>Compétences mobilisées, et comment</h4><ul class="why">${Object.entries(x.c).map(([k,v])=>`<li><b>${k}</b> ${v}</li>`).join("")}</ul>
+</div></details>
+</article>`).join("");document.getElementById("cards").addEventListener("click",e=>{const b=e.target.closest(".copy");if(!b)return;const done=t=>{b.textContent=t;setTimeout(()=>{b.textContent="Copier"},1600)};try{navigator.clipboard.writeText(TP[+b.dataset.i].cfg).then(()=>done("Copié"),()=>done("Impossible"))}catch(err){done("Impossible")}});
+document.getElementById("zchips").innerHTML=ZERO.map(chip).join("");
+const keys=Object.keys(COMP);
+document.getElementById("matrix").innerHTML=`<table><thead><tr><th scope="col">Réalisation</th>${keys.map(k=>`<th scope="col" title="${COMP[k][1]}">${k}</th>`).join("")}</tr></thead><tbody>${ROWS.map(r=>`<tr><td><a href="#${r.id}">${r.t}</a></td>${keys.map(k=>r.c.includes(k)?`<td><span class="dot d${COMP[k][0]}" role="img" aria-label="${k} mobilisée"></span></td>`:"<td></td>").join("")}</tr>`).join("")}</tbody></table>`;
+document.getElementById("legend").innerHTML=[1,2,3].map(b=>`<div class="tile"><h3><span class="dot d${b}"></span>${BLOCS[b]}</h3><dl>${keys.filter(k=>COMP[k][0]===b).map(k=>`<dt>${k}</dt><dd>${COMP[k][1]}</dd>`).join("")}</dl></div>`).join("");
+}
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portfolio Loan Chappuis</title>
-<meta name="claude:search" content="Portfolio d'étudiant en BTS SIO option SISR, présenté comme une page produit au style Apple. On y lit le parcours (bac pro CIEL, stages, compétences, passion pour l'IA), sept réalisations professionnelles de travaux pratiques réseau et système avec les compétences mobilisées, un tableau de synthèse des compétences, le projet personnel Zeropti, une veille technologique sur l'IA et la cybersécurité avec des comptes X à suivre, et une conclusion avec les projets d'avenir après le BTS. Fond blanc et gris clair, grands titres, cartes arrondies, schéma de réseau dans une fenêtre façon macOS.">
+<meta name="claude:search" content="Portfolio d'étudiant en BTS SIO option SISR, présenté comme une page produit au style Apple. On y lit le parcours (bac pro CIEL, stages, compétences, passion pour l'IA), sept réalisations professionnelles de travaux pratiques réseau et système avec les compétences mobilisées, un tableau des compétences, le projet personnel Zeropti, une veille technologique sur l'IA et la cybersécurité avec des comptes X à suivre, et une conclusion avec les projets d'avenir après le BTS. Fond blanc et gris clair, grands titres, cartes arrondies, schéma de réseau dans une fenêtre façon macOS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -152,6 +152,7 @@ td a{color:var(--ink)}
 .pv{display:block}
 .syn td.no{color:var(--line);vertical-align:middle}
 .syn tbody tr:last-child th{border-bottom:0}
+.syn .fn{margin:10px 0 10px;font-size:13px}
 .legend .tile h3{font-size:19px;display:flex;gap:10px;align-items:center}
 .legend dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;font-size:15px}
 .legend dt{font-weight:700;white-space:nowrap}
@@ -318,8 +319,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
 <section class="band" id="competences">
  <div class="wrap">
-  <h2>Tableau de synthèse.</h2>
-  <p class="intro">Mes réalisations professionnelles et les compétences mises en œuvre, telles que déclarées dans mes annexes officielles : <strong>le tableau de synthèse de l'épreuve E5 (bloc 1) et les fiches de réalisation de l'épreuve E6 (bloc 2).</strong></p>
+  <h2>Tableau de compétences.</h2>
+  <p class="intro">Chaque case cochée indique la réalisation qui prouve la compétence.</p>
   <div id="matrix"></div>
  </div>
 </section>
@@ -608,7 +609,7 @@ wbadmin start recovery -version:12/05/2026-21:00 -itemType:File \`
 ];
 const ZERO=["B1.3","B1.4","B1.5","B1.6","B2.2","B3.1","B3.2","B3.3","B3.4"];
 const SYN=[
- {b:1,t:"Compétences du BTS SIO · Bloc 1",src:"D'après mon tableau de synthèse de l'épreuve E5 (réalisations en cours de formation).",
+ {b:1,t:"Compétences du BTS SIO · Bloc 1",src:"Réalisations en cours de formation.",note:"Les compétences B1.3 et B1.4 seront travaillées lors de mes prochaines réalisations, en formation ou en entreprise.",
   cols:[{id:"tp-ad",t:"Active Directory, DNS et DHCP"},{id:"tp-pfsense",t:"Pare-feu pfSense et VPN"},{id:"tp-glpi",t:"Parc et assistance GLPI"},{id:"veille",t:"Veille IA et cybersécurité"}],
   rows:{
    "B1.1":["Comptes, groupes et postes rangés dans des unités d'organisation","","Inventaire automatique du matériel et des logiciels du parc",""],
@@ -617,7 +618,7 @@ const SYN=[
    "B1.4":["","","",""],
    "B1.5":["Un compte, une adresse IP automatique et un lecteur réseau pour chaque employé","Accès distant par VPN OpenVPN, testé","Service d'assistance ouvert avec le compte du domaine",""],
    "B1.6":["","","","Veille suivie : ANSSI, CERT-FR, rapports des éditeurs"]}},
- {b:2,t:"Compétences de l'option SISR · Bloc 2",src:"D'après mes deux fiches de réalisation de l'épreuve E6.",
+ {b:2,t:"Compétences de l'option SISR · Bloc 2",src:"Mes deux réalisations en administration des systèmes et des réseaux.",
   cols:[{id:"tp-vlan",t:"Réalisation 1 · Réseau Cisco en VLAN"},{id:"tp-ad",t:"Réalisation 2 · Domaine Active Directory"}],
   rows:{
    "B2.1":["Plan d'adressage et découpage en 4 VLAN","Domaine, plan de nommage et arborescence des OU"],
@@ -639,7 +640,7 @@ document.getElementById("cards").innerHTML=TP.map((x,i)=>`<article class="card" 
 </div></details>
 </article>`).join("");document.getElementById("cards").addEventListener("click",e=>{const b=e.target.closest(".copy");if(!b)return;const done=t=>{b.textContent=t;setTimeout(()=>{b.textContent="Copier"},1600)};try{navigator.clipboard.writeText(TP[+b.dataset.i].cfg).then(()=>done("Copié"),()=>done("Impossible"))}catch(err){done("Impossible")}});
 document.getElementById("zchips").innerHTML=ZERO.map(chip).join("");
-document.getElementById("matrix").innerHTML=SYN.map(s=>`<div class="syn"><h3><span class="dot d${s.b}"></span>${s.t}</h3><p class="src">${s.src}</p><div class="scroll"><table><thead><tr><th scope="col">Compétence</th>${s.cols.map(c=>`<th scope="col"><a href="#${c.id}">${c.t}</a></th>`).join("")}</tr></thead><tbody>${Object.entries(s.rows).map(([k,v])=>`<tr><th scope="row"><b>${k}</b> ${COMP[k][1]}</th>${v.map(p=>p?`<td><span class="ck" role="img" aria-label="Compétence mobilisée">✓</span><span class="pv">${p}</span></td>`:`<td class="no"><span aria-label="Non mobilisée">—</span></td>`).join("")}</tr>`).join("")}</tbody></table></div></div>`).join("");
+document.getElementById("matrix").innerHTML=SYN.map(s=>`<div class="syn"><h3><span class="dot d${s.b}"></span>${s.t}</h3><p class="src">${s.src}</p><div class="scroll"><table><thead><tr><th scope="col">Compétence</th>${s.cols.map(c=>`<th scope="col"><a href="#${c.id}">${c.t}</a></th>`).join("")}</tr></thead><tbody>${Object.entries(s.rows).map(([k,v])=>`<tr><th scope="row"><b>${k}</b> ${COMP[k][1]}</th>${v.map(p=>p?`<td><span class="ck" role="img" aria-label="Compétence mobilisée">✓</span><span class="pv">${p}</span></td>`:`<td class="no"><span aria-label="Non mobilisée">—</span></td>`).join("")}</tr>`).join("")}</tbody></table></div>${s.note?`<p class="src fn">${s.note}</p>`:""}</div>`).join("");
 }
 </script>
 </body>

@@ -621,36 +621,32 @@ wbadmin start recovery -version:12/05/2026-21:00 -itemType:File \`
   c:{"B1.1":"Recensement des données et des serveurs à protéger.","B2.3":"Sauvegardes planifiées et vérification de leurs journaux.","B3.1":"Les données personnelles des employés sont protégées contre la perte.","B3.4":"Disponibilité et intégrité des données, prouvées par des restaurations testées."}}
 ];
 const ZERO=["B1.3","B1.4","B1.5","B1.6","B2.2","B3.1","B3.2","B3.3","B3.4"];
-const AD="Active Directory, DNS et DHCP",PF="Pare-feu pfSense, DMZ et VPN",GL="Gestion de parc GLPI",ZB="Supervision Zabbix",WB="Serveur web Linux sécurisé",BK="Sauvegarde et restauration",VE="Veille IA et cybersécurité",ZO="Projet personnel Zeropti",PO="Ce portfolio en ligne",R1="Réalisation 1 · Réseau Cisco en VLAN",R2="Réalisation 2 · Domaine Active Directory",VL="Segmentation VLAN et routage inter-VLAN";
+const AD="Active Directory, DNS et DHCP",PF="Pare-feu pfSense et VPN",GL="Gestion de parc GLPI",WB="Serveur web Linux",BK="Sauvegarde et restauration",VE="Veille IA et cybersécurité",ZO="Projet personnel Zeropti",PO="Ce portfolio",R1="Réalisation 1 · Réseau Cisco",R2="Réalisation 2 · Active Directory",VL="TP VLAN";
 const PROOF={
- "B1.1":[["tp-ad",AD,"Comptes, groupes et postes rangés dans des unités d'organisation","E5"],["tp-glpi",GL,"Inventaire automatique du matériel et des logiciels du parc","E5"],["tp-backup",BK,"Recensement des données et des serveurs à protéger"]],
- "B1.2":[["tp-glpi",GL,"Tickets : prise en charge, suivi, résolution et clôture","E5"],["tp-zabbix",ZB,"Incidents détectés avant que les utilisateurs ne les signalent"]],
- "B1.3":[["tp-web",WB,"Mise en ligne du site de l'organisation"],["zeropti",ZO,"Site zeropti.com conçu et mis en ligne"],["presentation",PO,"Portfolio publié en ligne"]],
- "B1.4":[["zeropti",ZO,"Cahier des charges, tests avant livraison, versions et documentation"]],
- "B1.5":[["tp-ad",AD,"Un compte, une adresse IP automatique et un lecteur réseau pour chaque employé","E5"],["tp-pfsense",PF,"Accès distant par VPN OpenVPN, testé","E5"],["tp-glpi",GL,"Service d'assistance ouvert avec le compte du domaine","E5"],["zeropti",ZO,"Logiciel livré avec un installateur et des mises à jour signées"]],
- "B1.6":[["veille",VE,"Veille suivie : ANSSI, CERT-FR, rapports des éditeurs","E5"],["zeropti",ZO,"Projet mené seul : apprendre, documenter, versionner"],["presentation",PO,"Identité professionnelle présentée en ligne"]],
- "B2.1":[["tp-vlan",R1,"Plan d'adressage et découpage en 4 VLAN","E6"],["tp-ad",R2,"Domaine, plan de nommage et arborescence des OU","E6"],["tp-pfsense",PF,"Découpage en zones WAN, LAN et DMZ avant l'installation"]],
- "B2.2":[["tp-vlan",R1,"Routeur, switchs, DHCP, DNS et SSH configurés puis testés","E6"],["tp-ad",R2,"AD DS, DNS, DHCP, partages et GPO déployés puis testés","E6"],["tp-pfsense",PF,"Installation de pfSense, des interfaces, du NAT et des règles"],["tp-web",WB,"Installation et configuration d'Apache et de l'hôte virtuel"],["zeropti",ZO,"Serveur de licences déployé sur Cloudflare Workers et D1"]],
- "B2.3":[["tp-vlan",R1,"Dépannage avec les commandes show, pannes provoquées puis corrigées","E6"],["tp-ad",R2,"Comptes déverrouillés, pannes DNS, DHCP et GPO corrigées","E6"],["tp-zabbix",ZB,"Supervision des serveurs et du switch, seuils d'alerte et tableau de bord"],["tp-backup",BK,"Sauvegardes planifiées et vérification de leurs journaux"]],
- "B3.1":[["tp-glpi",GL,"Profils qui limitent l'accès aux informations personnelles"],["tp-backup",BK,"Données personnelles des employés protégées contre la perte"],["zeropti",ZO,"Empreinte du PC pseudonymisée, journaux purgés automatiquement"]],
- "B3.2":[["tp-web",WB,"HTTPS et certificat : les visiteurs savent qu'ils sont sur le vrai site"],["zeropti",ZO,"HTTPS et HSTS sur zeropti.com, mises à jour signées"]],
- "B3.3":[["tp-ad",AD,"Stratégies de groupe : mots de passe robustes et verrouillage des sessions"],["tp-web",WB,"SSH par clé et compte root interdit"],["veille",VE,"Veille sur les risques de l'IA en cybersécurité"],["zeropti",ZO,"Ne touche jamais à Defender, au pare-feu, à Secure Boot ni au TPM"]],
- "B3.4":[["tp-pfsense",PF,"VPN chiffré par certificats"],["tp-zabbix",ZB,"Suivi de la disponibilité des services critiques"],["tp-backup",BK,"Restaurations testées"],["zeropti",ZO,"Jetons signés en ECDSA, clés jamais stockées en clair"]],
- "B3.5":[["tp-vlan",VL,"VLAN d'administration isolé par une liste de contrôle d'accès"],["tp-pfsense",PF,"Filtrage « tout bloquer par défaut » et un seul service exposé"],["tp-web",WB,"Pare-feu local et serveur placé en DMZ"]]
+ "B1.1":[["tp-ad",AD,"Comptes et postes rangés par service","E5"],["tp-glpi",GL,"Inventaire du parc","E5"]],
+ "B1.2":[["tp-glpi",GL,"Gestion des tickets","E5"]],
+ "B1.3":[["zeropti",ZO,"Site zeropti.com mis en ligne"],["presentation",PO,"Portfolio en ligne"]],
+ "B1.4":[["zeropti",ZO,"Projet mené de A à Z : cahier des charges, tests, versions"]],
+ "B1.5":[["tp-ad",AD,"Compte, adresse IP et lecteur réseau pour chaque employé","E5"],["tp-pfsense",PF,"Accès à distance par VPN","E5"]],
+ "B1.6":[["veille",VE,"Veille ANSSI et CERT-FR","E5"]],
+ "B2.1":[["tp-vlan",R1,"Plan d'adresses et 4 VLAN","E6"],["tp-ad",R2,"Plan du domaine et des OU","E6"]],
+ "B2.2":[["tp-vlan",R1,"Routeur et switchs configurés puis testés","E6"],["tp-ad",R2,"Serveur AD, DNS, DHCP et partages installés","E6"]],
+ "B2.3":[["tp-vlan",R1,"Pannes réseau trouvées et corrigées","E6"],["tp-ad",R2,"Pannes de comptes, DNS et DHCP corrigées","E6"]],
+ "B3.1":[["tp-backup",BK,"Données des employés sauvegardées"]],
+ "B3.2":[["tp-web",WB,"Site en HTTPS avec certificat"]],
+ "B3.3":[["tp-ad",AD,"Mots de passe forts et verrouillage des sessions"],["veille",VE,"Veille sur les risques de l'IA"]],
+ "B3.4":[["tp-backup",BK,"Restaurations testées"],["tp-pfsense",PF,"VPN chiffré"]],
+ "B3.5":[["tp-pfsense",PF,"Tout est bloqué sauf ce qui est utile"],["tp-vlan",VL,"Réseau d'administration isolé"]]
 };
 const TECH=[
- ["Réseau Cisco","VLAN, trunk 802.1Q, routage inter-VLAN, DHCP, SSH, listes de contrôle d'accès, sécurité des ports, Syslog et NTP","Cisco Packet Tracer, routeur 2911, switchs 2960",[["tp-vlan","Réalisation 1 (E6) et TP VLAN"]]],
- ["Windows Server","Active Directory, DNS, DHCP, stratégies de groupe, partages et droits NTFS, comptes créés par script","Windows Server 2022, Windows 11, PowerShell, VirtualBox",[["tp-ad","Réalisation 2 (E6) et TP Active Directory"]]],
- ["Pare-feu et VPN","Zones WAN, LAN et DMZ, NAT, redirection de port, VPN d'accès distant","pfSense, OpenVPN",[["tp-pfsense","TP pfSense"]]],
- ["Linux et web","Serveur web, hôte virtuel, HTTPS, SSH par clé, pare-feu local","Debian, Apache, OpenSSL, SSH, UFW",[["tp-web","TP serveur web"]]],
- ["Gestion de parc et assistance","Inventaire automatique, tickets, liaison à l'annuaire LDAP","GLPI, Debian, MariaDB, PHP",[["tp-glpi","TP GLPI"]]],
- ["Supervision","Agents, SNMP, seuils d'alerte, tableau de bord","Zabbix, Debian",[["tp-zabbix","TP Zabbix"]]],
- ["Sauvegarde","Sauvegardes planifiées, restaurations testées","Windows Server Backup, NAS, Planificateur de tâches",[["tp-backup","TP sauvegarde"]]],
- ["Postes et maintenance","Installation et configuration de postes, diagnostic et dépannage matériel et logiciel","Windows, logiciels, périphériques",[["presentation","Bac pro CIEL et stages"]]],
- ["Développement","Logiciel Windows, serveur de licences, site web avec paiement en ligne","C# .NET 10, WPF, Node.js, Next.js, SQL, Cloudflare",[["zeropti","Projet Zeropti"]]],
- ["Sites internet","Conception de sites, dont un site e-commerce","Framer",[["presentation","Mes compétences"]]],
- ["Intelligence artificielle","Utilisation de l'IA pour apprendre, coder et documenter ; veille sur ses risques","Assistants d'IA",[["veille","Veille"],["zeropti","Projet Zeropti"]]],
- ["Domotique et audiovisuel","Systèmes domotiques pilotés par tablette, home cinéma","",[["presentation","Stages chez Keck Électronique"]]]
+ ["Réseau","VLAN, routage, DHCP, sécurité des ports","Cisco Packet Tracer",[["tp-vlan","Réalisation 1 (E6)"]]],
+ ["Windows Server","Active Directory, DNS, DHCP, partages, GPO","Windows Server 2022",[["tp-ad","Réalisation 2 (E6)"]]],
+ ["Pare-feu et VPN","Filtrage, DMZ, VPN","pfSense, OpenVPN",[["tp-pfsense","TP pfSense"]]],
+ ["Linux","Serveur web en HTTPS, SSH","Debian, Apache",[["tp-web","TP serveur web"]]],
+ ["Parc et supervision","Inventaire, tickets, alertes","GLPI, Zabbix",[["tp-glpi","TP GLPI"],["tp-zabbix","TP Zabbix"]]],
+ ["Sauvegarde","Sauvegardes et restaurations","Windows Server Backup",[["tp-backup","TP sauvegarde"]]],
+ ["Postes et maintenance","Installation de postes, dépannage","Windows",[["presentation","Bac pro CIEL et stages"]]],
+ ["Web et développement","Sites web, logiciel Windows","Framer, C#, Next.js",[["zeropti","Projet Zeropti"]]]
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[m]);
 const chip=k=>`<span class="chip k${COMP[k][0]}"><b>${k}</b>${COMP[k][1]}</span>`;

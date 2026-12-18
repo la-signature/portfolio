@@ -137,7 +137,9 @@ td:first-child,th:first-child{text-align:left;padding-left:14px;font-weight:600;
 td a{color:var(--ink)}
 .dot{display:inline-block;width:12px;height:12px;border-radius:50%}
 .d1{background:var(--b1)}.d2{background:var(--b2)}.d3{background:var(--b3)}
-.legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+tr.grp th{text-align:left;padding:20px 14px 8px;font-size:13px;font-weight:700;color:var(--blue);white-space:normal;letter-spacing:.01em}
+.matrix td:first-child{white-space:normal;max-width:420px;font-size:14px}
 .legend .tile h3{font-size:19px;display:flex;gap:10px;align-items:center}
 .legend dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;font-size:15px}
 .legend dt{font-weight:700;white-space:nowrap}
@@ -305,7 +307,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <section class="band" id="competences">
  <div class="wrap">
   <h2>Tableau de synthèse.</h2>
-  <p class="intro">Chaque réalisation, croisée avec les compétences du référentiel du BTS SIO. <strong>Les trois blocs sont couverts.</strong></p>
+  <p class="intro">Mes réalisations professionnelles et les compétences mises en œuvre, telles que déclarées dans mes annexes officielles : <strong>le tableau de synthèse de l'épreuve E5 (bloc 1) et les fiches de réalisation de l'épreuve E6 (bloc 2).</strong></p>
   <div class="matrix scroll" id="matrix"></div>
   <div class="legend" id="legend"></div>
  </div>
@@ -594,7 +596,16 @@ wbadmin start recovery -version:12/05/2026-21:00 -itemType:File \`
   c:{"B1.1":"Recensement des données et des serveurs à protéger.","B2.3":"Sauvegardes planifiées et vérification de leurs journaux.","B3.1":"Les données personnelles des employés sont protégées contre la perte.","B3.4":"Disponibilité et intégrité des données, prouvées par des restaurations testées."}}
 ];
 const ZERO=["B1.3","B1.4","B1.5","B1.6","B2.2","B3.1","B3.2","B3.3","B3.4"];
-const ROWS=[...TP.map(x=>({id:x.id,t:x.t,c:Object.keys(x.c)})),{id:"zeropti",t:"Projet personnel Zeropti",c:ZERO},{id:"veille",t:"Veille IA et cybersécurité",c:["B1.6","B3.3"]},{id:"presentation",t:"Ce portfolio en ligne",c:["B1.3","B1.6"]}];
+const ROWS=[
+ {g:"Épreuve E5 · Tableau de synthèse · Bloc 1 (réalisations en cours de formation)"},
+ {id:"tp-ad",t:"Annuaire Active Directory, DNS et DHCP (Windows Server 2022, postes Windows 11)",c:["B1.1","B1.5"]},
+ {id:"tp-pfsense",t:"Pare-feu pfSense : zones WAN, LAN et DMZ, redirection de port, VPN OpenVPN",c:["B1.5"]},
+ {id:"tp-glpi",t:"Gestion de parc et assistance avec GLPI : inventaire, tickets, liaison LDAP",c:["B1.1","B1.2","B1.5"]},
+ {id:"veille",t:"Veille technologique : l'intelligence artificielle et la cybersécurité",c:["B1.6"]},
+ {g:"Épreuve E6 · Fiches de réalisation · Bloc 2 (option SISR)"},
+ {id:"tp-vlan",t:"Réalisation 1 · Réseau découpé en VLAN, routage inter-VLAN, DHCP, intranet et SSH (Cisco Packet Tracer)",c:["B2.1","B2.2","B2.3"]},
+ {id:"tp-ad",t:"Réalisation 2 · Domaine Active Directory, DNS, DHCP, partages et stratégies de groupe (Windows Server 2022)",c:["B2.1","B2.2","B2.3"]}
+];
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[m]);
 const chip=k=>`<span class="chip k${COMP[k][0]}"><b>${k}</b>${COMP[k][1]}</span>`;
 document.getElementById("cards").innerHTML=TP.map((x,i)=>`<article class="card" id="${x.id}">
@@ -610,9 +621,9 @@ document.getElementById("cards").innerHTML=TP.map((x,i)=>`<article class="card" 
 </div></details>
 </article>`).join("");document.getElementById("cards").addEventListener("click",e=>{const b=e.target.closest(".copy");if(!b)return;const done=t=>{b.textContent=t;setTimeout(()=>{b.textContent="Copier"},1600)};try{navigator.clipboard.writeText(TP[+b.dataset.i].cfg).then(()=>done("Copié"),()=>done("Impossible"))}catch(err){done("Impossible")}});
 document.getElementById("zchips").innerHTML=ZERO.map(chip).join("");
-const keys=Object.keys(COMP);
-document.getElementById("matrix").innerHTML=`<table><thead><tr><th scope="col">Réalisation</th>${keys.map(k=>`<th scope="col" title="${COMP[k][1]}">${k}</th>`).join("")}</tr></thead><tbody>${ROWS.map(r=>`<tr><td><a href="#${r.id}">${r.t}</a></td>${keys.map(k=>r.c.includes(k)?`<td><span class="dot d${COMP[k][0]}" role="img" aria-label="${k} mobilisée"></span></td>`:"<td></td>").join("")}</tr>`).join("")}</tbody></table>`;
-document.getElementById("legend").innerHTML=[1,2,3].map(b=>`<div class="tile"><h3><span class="dot d${b}"></span>${BLOCS[b]}</h3><dl>${keys.filter(k=>COMP[k][0]===b).map(k=>`<dt>${k}</dt><dd>${COMP[k][1]}</dd>`).join("")}</dl></div>`).join("");
+const keys=Object.keys(COMP).filter(k=>COMP[k][0]<3);
+document.getElementById("matrix").innerHTML=`<table><thead><tr><th scope="col">Réalisation</th>${keys.map(k=>`<th scope="col" title="${COMP[k][1]}">${k}</th>`).join("")}</tr></thead><tbody>${ROWS.map(r=>r.g?`<tr class="grp"><th scope="colgroup" colspan="${keys.length+1}">${r.g}</th></tr>`:`<tr><td><a href="#${r.id}">${r.t}</a></td>${keys.map(k=>r.c.includes(k)?`<td><span class="dot d${COMP[k][0]}" role="img" aria-label="${k} mobilisée"></span></td>`:"<td></td>").join("")}</tr>`).join("")}</tbody></table>`;
+document.getElementById("legend").innerHTML=[1,2].map(b=>`<div class="tile"><h3><span class="dot d${b}"></span>${BLOCS[b]}</h3><dl>${keys.filter(k=>COMP[k][0]===b).map(k=>`<dt>${k}</dt><dd>${COMP[k][1]}</dd>`).join("")}</dl></div>`).join("");
 }
 </script>
 </body>

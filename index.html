@@ -152,7 +152,20 @@ td a{color:var(--ink)}
 .pv{display:block}
 .syn td.no{color:var(--line);vertical-align:middle}
 .syn tbody tr:last-child th{border-bottom:0}
-.syn .fn{margin:10px 0 10px;font-size:13px}
+.d0{background:var(--blue)}
+.syn h3{padding-bottom:6px}
+.pt{min-width:560px}
+.pt thead th:first-child{width:36%}
+.syn .pt td,.syn .tt td{text-align:left;padding:12px 10px}
+.pl{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.pl li{display:flex;gap:10px;align-items:flex-start}
+.pl .ck{margin:0;flex:none;width:22px;height:22px;font-size:12px}
+.pl a{color:var(--ink);font-weight:600;font-size:14px}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:980px;background:var(--b1t);color:var(--b1);margin-left:6px;vertical-align:1px}
+.tt{min-width:760px}
+.syn .tt td{font-size:14px}
+.tt td a{color:var(--ink);font-weight:600}
+.tt tbody th{max-width:200px}
 .legend .tile h3{font-size:19px;display:flex;gap:10px;align-items:center}
 .legend dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;font-size:15px}
 .legend dt{font-weight:700;white-space:nowrap}
@@ -320,7 +333,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <section class="band" id="competences">
  <div class="wrap">
   <h2>Tableau de compétences.</h2>
-  <p class="intro">Chaque case cochée indique la réalisation qui prouve la compétence.</p>
+  <p class="intro">Chaque compétence du référentiel, avec les réalisations qui la prouvent. <strong>Les badges E5 et E6 signalent celles déclarées dans mes annexes d'épreuve.</strong></p>
   <div id="matrix"></div>
  </div>
 </section>
@@ -608,22 +621,36 @@ wbadmin start recovery -version:12/05/2026-21:00 -itemType:File \`
   c:{"B1.1":"Recensement des données et des serveurs à protéger.","B2.3":"Sauvegardes planifiées et vérification de leurs journaux.","B3.1":"Les données personnelles des employés sont protégées contre la perte.","B3.4":"Disponibilité et intégrité des données, prouvées par des restaurations testées."}}
 ];
 const ZERO=["B1.3","B1.4","B1.5","B1.6","B2.2","B3.1","B3.2","B3.3","B3.4"];
-const SYN=[
- {b:1,t:"Compétences du BTS SIO · Bloc 1",src:"Réalisations en cours de formation.",note:"Les compétences B1.3 et B1.4 seront travaillées lors de mes prochaines réalisations, en formation ou en entreprise.",
-  cols:[{id:"tp-ad",t:"Active Directory, DNS et DHCP"},{id:"tp-pfsense",t:"Pare-feu pfSense et VPN"},{id:"tp-glpi",t:"Parc et assistance GLPI"},{id:"veille",t:"Veille IA et cybersécurité"}],
-  rows:{
-   "B1.1":["Comptes, groupes et postes rangés dans des unités d'organisation","","Inventaire automatique du matériel et des logiciels du parc",""],
-   "B1.2":["","","Tickets : prise en charge, suivi, résolution et clôture",""],
-   "B1.3":["","","",""],
-   "B1.4":["","","",""],
-   "B1.5":["Un compte, une adresse IP automatique et un lecteur réseau pour chaque employé","Accès distant par VPN OpenVPN, testé","Service d'assistance ouvert avec le compte du domaine",""],
-   "B1.6":["","","","Veille suivie : ANSSI, CERT-FR, rapports des éditeurs"]}},
- {b:2,t:"Compétences de l'option SISR · Bloc 2",src:"Mes deux réalisations en administration des systèmes et des réseaux.",
-  cols:[{id:"tp-vlan",t:"Réalisation 1 · Réseau Cisco en VLAN"},{id:"tp-ad",t:"Réalisation 2 · Domaine Active Directory"}],
-  rows:{
-   "B2.1":["Plan d'adressage et découpage en 4 VLAN","Domaine, plan de nommage et arborescence des OU"],
-   "B2.2":["Routeur, switchs, DHCP, DNS et SSH configurés puis testés","AD DS, DNS, DHCP, partages et GPO déployés puis testés"],
-   "B2.3":["Dépannage avec les commandes show, pannes provoquées puis corrigées","Comptes déverrouillés, pannes DNS, DHCP et GPO corrigées"]}}
+const AD="Active Directory, DNS et DHCP",PF="Pare-feu pfSense, DMZ et VPN",GL="Gestion de parc GLPI",ZB="Supervision Zabbix",WB="Serveur web Linux sécurisé",BK="Sauvegarde et restauration",VE="Veille IA et cybersécurité",ZO="Projet personnel Zeropti",PO="Ce portfolio en ligne",R1="Réalisation 1 · Réseau Cisco en VLAN",R2="Réalisation 2 · Domaine Active Directory",VL="Segmentation VLAN et routage inter-VLAN";
+const PROOF={
+ "B1.1":[["tp-ad",AD,"Comptes, groupes et postes rangés dans des unités d'organisation","E5"],["tp-glpi",GL,"Inventaire automatique du matériel et des logiciels du parc","E5"],["tp-backup",BK,"Recensement des données et des serveurs à protéger"]],
+ "B1.2":[["tp-glpi",GL,"Tickets : prise en charge, suivi, résolution et clôture","E5"],["tp-zabbix",ZB,"Incidents détectés avant que les utilisateurs ne les signalent"]],
+ "B1.3":[["tp-web",WB,"Mise en ligne du site de l'organisation"],["zeropti",ZO,"Site zeropti.com conçu et mis en ligne"],["presentation",PO,"Portfolio publié en ligne"]],
+ "B1.4":[["zeropti",ZO,"Cahier des charges, tests avant livraison, versions et documentation"]],
+ "B1.5":[["tp-ad",AD,"Un compte, une adresse IP automatique et un lecteur réseau pour chaque employé","E5"],["tp-pfsense",PF,"Accès distant par VPN OpenVPN, testé","E5"],["tp-glpi",GL,"Service d'assistance ouvert avec le compte du domaine","E5"],["zeropti",ZO,"Logiciel livré avec un installateur et des mises à jour signées"]],
+ "B1.6":[["veille",VE,"Veille suivie : ANSSI, CERT-FR, rapports des éditeurs","E5"],["zeropti",ZO,"Projet mené seul : apprendre, documenter, versionner"],["presentation",PO,"Identité professionnelle présentée en ligne"]],
+ "B2.1":[["tp-vlan",R1,"Plan d'adressage et découpage en 4 VLAN","E6"],["tp-ad",R2,"Domaine, plan de nommage et arborescence des OU","E6"],["tp-pfsense",PF,"Découpage en zones WAN, LAN et DMZ avant l'installation"]],
+ "B2.2":[["tp-vlan",R1,"Routeur, switchs, DHCP, DNS et SSH configurés puis testés","E6"],["tp-ad",R2,"AD DS, DNS, DHCP, partages et GPO déployés puis testés","E6"],["tp-pfsense",PF,"Installation de pfSense, des interfaces, du NAT et des règles"],["tp-web",WB,"Installation et configuration d'Apache et de l'hôte virtuel"],["zeropti",ZO,"Serveur de licences déployé sur Cloudflare Workers et D1"]],
+ "B2.3":[["tp-vlan",R1,"Dépannage avec les commandes show, pannes provoquées puis corrigées","E6"],["tp-ad",R2,"Comptes déverrouillés, pannes DNS, DHCP et GPO corrigées","E6"],["tp-zabbix",ZB,"Supervision des serveurs et du switch, seuils d'alerte et tableau de bord"],["tp-backup",BK,"Sauvegardes planifiées et vérification de leurs journaux"]],
+ "B3.1":[["tp-glpi",GL,"Profils qui limitent l'accès aux informations personnelles"],["tp-backup",BK,"Données personnelles des employés protégées contre la perte"],["zeropti",ZO,"Empreinte du PC pseudonymisée, journaux purgés automatiquement"]],
+ "B3.2":[["tp-web",WB,"HTTPS et certificat : les visiteurs savent qu'ils sont sur le vrai site"],["zeropti",ZO,"HTTPS et HSTS sur zeropti.com, mises à jour signées"]],
+ "B3.3":[["tp-ad",AD,"Stratégies de groupe : mots de passe robustes et verrouillage des sessions"],["tp-web",WB,"SSH par clé et compte root interdit"],["veille",VE,"Veille sur les risques de l'IA en cybersécurité"],["zeropti",ZO,"Ne touche jamais à Defender, au pare-feu, à Secure Boot ni au TPM"]],
+ "B3.4":[["tp-pfsense",PF,"VPN chiffré par certificats"],["tp-zabbix",ZB,"Suivi de la disponibilité des services critiques"],["tp-backup",BK,"Restaurations testées"],["zeropti",ZO,"Jetons signés en ECDSA, clés jamais stockées en clair"]],
+ "B3.5":[["tp-vlan",VL,"VLAN d'administration isolé par une liste de contrôle d'accès"],["tp-pfsense",PF,"Filtrage « tout bloquer par défaut » et un seul service exposé"],["tp-web",WB,"Pare-feu local et serveur placé en DMZ"]]
+};
+const TECH=[
+ ["Réseau Cisco","VLAN, trunk 802.1Q, routage inter-VLAN, DHCP, SSH, listes de contrôle d'accès, sécurité des ports, Syslog et NTP","Cisco Packet Tracer, routeur 2911, switchs 2960",[["tp-vlan","Réalisation 1 (E6) et TP VLAN"]]],
+ ["Windows Server","Active Directory, DNS, DHCP, stratégies de groupe, partages et droits NTFS, comptes créés par script","Windows Server 2022, Windows 11, PowerShell, VirtualBox",[["tp-ad","Réalisation 2 (E6) et TP Active Directory"]]],
+ ["Pare-feu et VPN","Zones WAN, LAN et DMZ, NAT, redirection de port, VPN d'accès distant","pfSense, OpenVPN",[["tp-pfsense","TP pfSense"]]],
+ ["Linux et web","Serveur web, hôte virtuel, HTTPS, SSH par clé, pare-feu local","Debian, Apache, OpenSSL, SSH, UFW",[["tp-web","TP serveur web"]]],
+ ["Gestion de parc et assistance","Inventaire automatique, tickets, liaison à l'annuaire LDAP","GLPI, Debian, MariaDB, PHP",[["tp-glpi","TP GLPI"]]],
+ ["Supervision","Agents, SNMP, seuils d'alerte, tableau de bord","Zabbix, Debian",[["tp-zabbix","TP Zabbix"]]],
+ ["Sauvegarde","Sauvegardes planifiées, restaurations testées","Windows Server Backup, NAS, Planificateur de tâches",[["tp-backup","TP sauvegarde"]]],
+ ["Postes et maintenance","Installation et configuration de postes, diagnostic et dépannage matériel et logiciel","Windows, logiciels, périphériques",[["presentation","Bac pro CIEL et stages"]]],
+ ["Développement","Logiciel Windows, serveur de licences, site web avec paiement en ligne","C# .NET 10, WPF, Node.js, Next.js, SQL, Cloudflare",[["zeropti","Projet Zeropti"]]],
+ ["Sites internet","Conception de sites, dont un site e-commerce","Framer",[["presentation","Mes compétences"]]],
+ ["Intelligence artificielle","Utilisation de l'IA pour apprendre, coder et documenter ; veille sur ses risques","Assistants d'IA",[["veille","Veille"],["zeropti","Projet Zeropti"]]],
+ ["Domotique et audiovisuel","Systèmes domotiques pilotés par tablette, home cinéma","",[["presentation","Stages chez Keck Électronique"]]]
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[m]);
 const chip=k=>`<span class="chip k${COMP[k][0]}"><b>${k}</b>${COMP[k][1]}</span>`;
@@ -640,7 +667,7 @@ document.getElementById("cards").innerHTML=TP.map((x,i)=>`<article class="card" 
 </div></details>
 </article>`).join("");document.getElementById("cards").addEventListener("click",e=>{const b=e.target.closest(".copy");if(!b)return;const done=t=>{b.textContent=t;setTimeout(()=>{b.textContent="Copier"},1600)};try{navigator.clipboard.writeText(TP[+b.dataset.i].cfg).then(()=>done("Copié"),()=>done("Impossible"))}catch(err){done("Impossible")}});
 document.getElementById("zchips").innerHTML=ZERO.map(chip).join("");
-document.getElementById("matrix").innerHTML=SYN.map(s=>`<div class="syn"><h3><span class="dot d${s.b}"></span>${s.t}</h3><p class="src">${s.src}</p><div class="scroll"><table><thead><tr><th scope="col">Compétence</th>${s.cols.map(c=>`<th scope="col"><a href="#${c.id}">${c.t}</a></th>`).join("")}</tr></thead><tbody>${Object.entries(s.rows).map(([k,v])=>`<tr><th scope="row"><b>${k}</b> ${COMP[k][1]}</th>${v.map(p=>p?`<td><span class="ck" role="img" aria-label="Compétence mobilisée">✓</span><span class="pv">${p}</span></td>`:`<td class="no"><span aria-label="Non mobilisée">—</span></td>`).join("")}</tr>`).join("")}</tbody></table></div>${s.note?`<p class="src fn">${s.note}</p>`:""}</div>`).join("");
+document.getElementById("matrix").innerHTML=[1,2,3].map(b=>`<div class="syn"><h3><span class="dot d${b}"></span>${BLOCS[b]}</h3><div class="scroll"><table class="pt"><thead><tr><th scope="col">Compétence</th><th scope="col">Prouvée par</th></tr></thead><tbody>${Object.keys(COMP).filter(k=>COMP[k][0]===b).map(k=>`<tr><th scope="row"><b>${k}</b> ${COMP[k][1]}</th><td><ul class="pl">${(PROOF[k]||[]).map(([id,n,p,e])=>`<li><span class="ck" role="img" aria-label="Prouvée">✓</span><div><a href="#${id}">${n}</a>${e?`<span class="tag" title="Déclarée dans mon annexe de l'épreuve ${e}">${e}</span>`:""}<span class="pv">${p}</span></div></li>`).join("")}</ul></td></tr>`).join("")}</tbody></table></div></div>`).join("")+`<div class="syn"><h3><span class="dot d0"></span>Compétences techniques</h3><div class="scroll"><table class="tt"><thead><tr><th scope="col">Domaine</th><th scope="col">Ce que je sais faire</th><th scope="col">Outils</th><th scope="col">Où je l'ai fait</th></tr></thead><tbody>${TECH.map(([d,s,o,w])=>`<tr><th scope="row">${d}</th><td>${s}</td><td>${o||"—"}</td><td>${w.map(([id,n])=>`<a href="#${id}">${n}</a>`).join("<br>")}</td></tr>`).join("")}</tbody></table></div></div>`;
 }
 </script>
 </body>
